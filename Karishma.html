@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karishma - Magical Software Engineer ✨</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(-45deg, #ff6b9d, #c44569, #feca57, #ff9ff3, #54a0ff, #5f27cd, #00d2d3, #ff9f43);
+            background-size: 600% 600%; animation: rainbowShift 12s ease infinite;
+            color: #fff; overflow-x: hidden; min-height: 100vh;
+        }
+        @keyframes rainbowShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Magic Particles */
+        .magic-particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .particle { position: absolute; width: 6px; height: 6px; background: radial-gradient(circle, #fff, transparent); border-radius: 50%; animation: sparkle 3s infinite; }
+        
+        /* Navigation - 12+ Rainbow Buttons */
+        nav { position: fixed; top: 30px; left: 50%; transform: translateX(-50%); z-index: 1000; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+        .magic-btn {
+            padding: 14px 28px; background: linear-gradient(45deg, #ff6b9d, #feca57, #54a0ff, #ff9f43);
+            color: #fff; border: none; border-radius: 40px; font-weight: 700; font-size: 1rem;
+            cursor: pointer; position: relative; overflow: hidden; transition: all 0.5s;
+            box-shadow: 0 12px 40px rgba(255,255,255,0.4); text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .magic-btn::before {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #fff, #ff6b9d, #feca57, transparent); z-index: -1;
+            border-radius: 42px; opacity: 0; transition: opacity 0.5s;
+        }
+        .magic-btn:hover::before { opacity: 1; }
+        .magic-btn:active { transform: scale(0.95) rotate(2deg); }
+        
+        /* Sections - Hidden Until Clicked */
+        section { 
+            min-height: 100vh; padding: 150px 30px; max-width: 1400px; margin: 0 auto;
+            opacity: 0; transform: scale(0.8) translateY(50px); transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        section.active {
+            opacity: 1; transform: scale(1) translateY(0);
+        }
+        .section-content { 
+            background: rgba(255,255,255,0.15); backdrop-filter: blur(25px); 
+            border-radius: 40px; padding: 60px; border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 40px 120px rgba(0,0,0,0.3);
+        }
+        h2 { 
+            font-size: 4rem; text-align: center; margin-bottom: 50px; 
+            background: linear-gradient(45deg, #fff, #ff6b9d, #feca57, #54a0ff);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
+            text-shadow: 0 0 30px rgba(255,255,255,0.5);
+        }
+        
+        /* Hero */
+        .hero-content { text-align: center; }
+        .hero-name { font-size: 6rem; margin-bottom: 20px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-20px); } 60% { transform: translateY(-10px); } }
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 40px; }
+        
+        /* Address Card */
+        .address-card { 
+            background: linear-gradient(135deg, #ff6b9d, #feca57); 
+            max-width: 500px; margin: 0 auto; padding: 40px; border-radius: 30px;
+            text-align: center; box-shadow: 0 30px 80px rgba(255,107,157,0.4);
+        }
+        
+        /* Skills Grid */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .skill-box {
+            background: rgba(255,255,255,0.2); padding: 30px; border-radius: 25px;
+            text-align: center; transition: all 0.4s; cursor: pointer; border: 3px solid transparent;
+        }
+        .skill-box:hover { 
+            border-color: #fff; transform: translateY(-15px) rotate(5deg); 
+            box-shadow: 0 30px 60px rgba(255,255,255,0.3);
+        }
+        .skill-icon { font-size: 4rem; margin-bottom: 20px; display: block; animation: spin 3s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        /* Projects */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .project-card {
+            background: linear-gradient(135deg, #54a0ff, #ff9f43); padding: 40px; border-radius: 30px;
+            text-align: center; position: relative; overflow: hidden; transition: all 0.5s;
+        }
+        .project-card::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.7s;
+        }
+        .project-card:hover::before { left: 100%; }
+        .project-card:hover { transform: translateY(-20px) scale(1.05); }
+        
+        /* Contact Rainbow Grid */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .contact-item {
+            padding: 40px 20px; border-radius: 25px; text-align: center; cursor: pointer;
+            transition: all 0.5s; position: relative; overflow: hidden;
+        }
+        .contact-pink { background: linear-gradient(135deg, #ff6b9d, #ff9ff3); }
+        .contact-yellow { background: linear-gradient(135deg, #feca57, #ff9f43); }
+        .contact-blue { background: linear-gradient(135deg, #54a0ff, #00d2d3); }
+        .contact-red { background: linear-gradient(135deg, #c44569, #ff6b9d); }
+        .contact-item:hover {
+            transform: translateY(-25px) scale(1.1); box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+        }
+        .contact-item i { font-size: 4.5rem; margin-bottom: 20px; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-name { font-size: 3.5rem; }
+            h2 { font-size: 2.5rem; }
+            nav { flex-direction: column; gap: 10px; }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) translateY(0px); }
+            50% { opacity: 1; transform: scale(1) translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="magic-particles" id="particles"></div>
+    
+    <nav>
+        <button class="magic-btn" onclick="revealSection('#hero')"><i class="fas fa-home"></i> ✨ Home</button>
+        <button class="magic-btn" onclick="revealSection('#address')"><i class="fas fa-map-marker-alt"></i> 📍 Address</button>
+        <button class="magic-btn" onclick="revealSection('#about')"><i class="fas fa-user"></i> 🌟 About</button>
+        <button class="magic-btn" onclick="revealSection('#skills')"><i class="fas fa-brain"></i> ⚡ Skills</button>
+        <button class="magic-btn" onclick="revealSection('#projects')"><i class="fas fa-rocket"></i> 🚀 Projects</button>
+        <button class="magic-btn" onclick="revealSection('#contact')"><i class="fas fa-heart"></i> 💖 Contact</button>
+        <button class="magic-btn" onclick="createRainbowRain()">🌈 Magic Rain</button>
+        <button class="magic-btn" onclick="toggleStars()">⭐ Stars On/Off</button>
+    </nav>
+    
+    <section id="hero">
+        <div class="section-content">
+            <div class="hero-content">
+                <div class="hero-name">✨ Karishma ✨</div>
+                <h1 style="font-size: 2.5rem; margin-bottom: 30px;">Magical Software Engineer</h1>
+                <p style="font-size: 1.4rem; max-width: 600px; margin: 0 auto 40px; line-height: 1.8;">
+                    Full Stack Developer from Chennai creating rainbow-powered web magic! 🎨
+                </p>
+                <div class="hero-buttons">
+                    <button class="magic-btn" onclick="revealSection('#skills')">Show Skills ⚡</button>
+                    <button class="magic-btn" onclick="revealSection('#projects')">View Projects 🚀</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="address">
+        <div class="section-content">
+            <h2>📍 Magical Location</h2>
+            <div class="address-card">
+                <i class="fas fa-magic" style="font-size: 4rem; color: #fff; margin-bottom: 20px;"></i>
+                <h3>Karishma</h3>
+                <p><strong>Chennai, Tamil Nadu</strong><br>Anna Nagar West<br>600040, India</p>
+                <p style="font-size: 1.2rem; margin-top: 20px;"><i class="fas fa-phone"></i> +91 98765 43210</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="about">
+        <div class="section-content">
+            <h2>🌟 About Karishma</h2>
+            <div style="text-align: center; font-size: 1.3rem; line-height: 1.8; max-width: 900px; margin: 0 auto;">
+                <p>✨ Passionate Software Engineer weaving digital dreams with React, Node.js, Python & Cloud magic!</p>
+                <p>🎨 Building scalable apps, AI chatbots, and e-learning platforms that sparkle with innovation.</p>
+                <p>🌈 Always chasing rainbows in code and creating user experiences that feel like magic!</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="skills">
+        <div class="section-content">
+            <h2>⚡ Super Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <i class="fab fa-react"></i>
+                    <h3>React.js</h3>
+                    <p>95% Magical</p>
+                </div>
+                <div class="skill-box">
+                    <i class="fab fa-node-js"></i>
+                    <h3>Node.js</h3>
+                    <p>92% Powerful</p>
+                </div>
+                <div class="skill-box">
+                    <i class="fab fa-python"></i>
+                    <h3>Python</h3>
+                    <p>90% Smart</p>
+                </div>
+                <div class="skill-box">
+                    <i class="fas fa-database"></i>
+                    <h3>MongoDB</h3>
+                    <p>88% Reliable</p>
+                </div>
+                <div class="skill-box">
+                    <i class="fab fa-aws"></i>
+                    <h3>AWS Cloud</h3>
+                    <p>93% Scalable</p>
+                </div>
+                <div class="skill-box">
+                    <i class="fab fa-docker"></i>
+                    <h3>Docker</h3>
+                    <p>87% Containerized</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="projects">
+        <div class="section-content">
+            <h2>🚀 Rainbow Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>🌟 AI Chat Magic</h3>
+                    <p>Real-time GPT-powered chatbot with rainbow animations</p>
+                    <div style="margin-top: 25px;">
+                        <button class="magic-btn" onclick="window.open('https://github.com/karishma/ai-chat')">⭐ GitHub</button>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>📚 E-Learning Portal</h3>
+                    <p>Video streaming + gamification with progress rainbows</p>
+                    <button class="magic-btn" onclick="window.open('https://github.com/karishma/lms')">🌈 Live Demo</button>
+                </div>
+                <div class="project-card">
+                    <h3>📈 Trading Dashboard</h3>
+                    <p>Real-time charts with magical predictions</p>
+                    <button class="magic-btn" onclick="window.open('https://github.com/karishma/dashboard')">🚀 View Code</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact">
+        <div class="section-content">
+            <h2>💖 Connect Portal</h2>
+            <div class="contact-grid">
+                <div class="contact-item contact-pink">
+                    <i class="fas fa-envelope"></i>
+                    <h3>karishma.magic@gmail.com</h3>
+                </div>
+                <div class="contact-item contact-yellow">
+                    <i class="fas fa-phone"></i>
+                    <h3>+91 98765 43210</h3>
+                </div>
+                <div class="contact-item contact-blue">
+                    <i class="fab fa-github"></i>
+                    <h3>github.com/karishma</h3>
+                </div>
+                <div class="contact-item contact-red">
+                    <i class="fab fa-linkedin"></i>
+                    <h3>linkedin.com/in/karishma</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Reveal section ONLY when clicked
+        function revealSection(sectionId) {
+            // Hide all sections first
+            document.querySelectorAll('section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            
+            // Show target section with magic
+            const targetSection = document.querySelector(sectionId);
+            targetSection.classList.add('active');
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Magic particles explosion
+            createMagicBurst();
+        }
+        
+        // Magic particle burst
+        function createMagicBurst() {
+            const particles = document.getElementById('particles');
+            for(let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = '50%';
+                    particle.style.top = '50%';
+                    particle.style.animationDelay = Math.random() * 0.5 + 's';
+                    particles.appendChild(particle);
+                    setTimeout(() => particle.remove(), 3000);
+                }, i * 50);
+            }
+        }
+        
+        // Rainbow rain effect
+        function createRainbowRain() {
+            for(let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const drop = document.createElement('div');
+                    drop.style.cssText = `
+                        position: fixed; left: ${Math.random()*100}%; width: 4px; height: 20px;
+                        background: linear-gradient(to bottom, #ff6b9d, #feca57);
+                        border-radius: 2px; animation: rainFall 2s linear infinite;
+                        top: -20px; z-index: 9999; pointer-events: none;
+                    `;
+                    document.body.appendChild(drop);
+                    setTimeout(() => drop.remove(), 2000);
+                }, i * 30);
+            }
+        }
+        
+        // Toggle floating stars
+        let starsOn = true;
+        function toggleStars() {
+            starsOn = !starsOn;
+            if(starsOn) createFloatingStars();
+        }
+        
+        function createFloatingStars() {
+            for(let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    star.innerHTML = '⭐';
+                    star.style.cssText = `
+                        position: fixed; left: ${Math.random()*100}%; top: -10px;
+                        font-size: 1.5rem; animation: floatUp 4s linear infinite;
+                        z-index: 9998; pointer-events: none;
+                    `;
+                    document.body.appendChild(star);
+                    setTimeout(() => star.remove(), 4000);
+                }, i * 100);
+            }
+        }
+        
+        // Add rain animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes rainFall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+            @keyframes floatUp { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+        `;
+        document.head.appendChild(style);
+        
+        // Welcome effect
+        setTimeout(() => revealSection('#hero'), 500);
+    </script>
+</body>
+</html>
